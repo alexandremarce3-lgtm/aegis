@@ -1,7 +1,7 @@
 ---
 version: 1
 name: Aegis
-description: Aide-mémoire premiers secours (PSC). Interface sobre, calme et lisible en situation de stress, avec un seul rouge de marque réservé à l'action et à l'urgence, des cartes blanches sur fond ivoire et de grosses cibles tactiles. Le mode moins de 12 ans reprend le même système avec un habillage « jeu ».
+description: Aide-mémoire premiers secours (PSC). Interface sobre, calme et lisible en situation de stress, avec un seul rouge de marque réservé à l'action et à l'urgence, des cartes blanches sur fond ivoire et de grosses cibles tactiles. Le mode moins de 10 ans reprend le même système avec un habillage « jeu ».
 source: app/style.css (ce fichier décrit l'existant ; en cas d'écart, le CSS fait foi et ce fichier est à corriger)
 
 colors:
@@ -111,7 +111,7 @@ Il suit `prefers-color-scheme`. Seules les variables changent, jamais les compos
 
 - Une colonne, largeur max 720 px, marges de 16 px.
 - Grille de tuiles : `repeat(auto-fill, minmax(150px, 1fr))`, gouttière de 10 px.
-- Empilement fixe en bas, de haut en bas : contenu, **barre d'appels**, **onglets**. Le `padding-bottom` du body (132 px + safe-area) garantit que rien n'est masqué.
+- Empilement fixe en bas, de haut en bas : contenu, **barre d'appels** (avec la ligne de rappel `.rappel`), **onglets**. Le `padding-bottom` du body (156 px + safe-area) garantit que rien n'est masqué.
 - Le haut et le bas respectent toujours `env(safe-area-inset-*)` (encoche, barre d'accueil iPhone).
 
 ## Formes
@@ -135,8 +135,13 @@ Coins arrondis partout, de plus en plus ronds pour les éléments plus important
 | Choix de quiz | `.choix` | Bordure 2 px, `.bon` vert / `.faux` rouge avec fond teinté |
 | Métronome | `.battement` | Rond rouge qui pulse à 110/min |
 | Source | `.source` | En bas de chaque fiche, 13 px, `--doux` |
+| Logigramme de bilan | `.bilan-etapes` | Étapes numérotées dans des cartes (pastille rouge pleine), flèche ↓ entre chaque |
+| Passage modifié en 2026 | `.nouveau`, `.badge-2026`, `.maj-2026` | Surligné jaune `#fff3a8` (`#5a4d00` en sombre), texte toujours foncé dessus |
+| Fiche relais | `.relais`, `.champ`, `.radios`, `.zones` | Champs bordés 2 px, cibles de 40 px minimum, focus = contour `--lien` 3 px ; zone du corps choisie en `--rouge-texte` |
+| Encadré exercice | `.exercice` | Fond bleu pâle, bordure gauche `--lien` : distingue l'entraînement du réel |
+| Pages légales | `.legal` | Texte simple, liens en bas séparés par un trait |
 
-## Mode moins de 12 ans (`.mode-jeune`)
+## Mode moins de 10 ans (`.mode-jeune`)
 
 Le système de base est conservé, seul l'habillage « jeu vidéo » change :
 - Fond pêche `#fff6ea`.

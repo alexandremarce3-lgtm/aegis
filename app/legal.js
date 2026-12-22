@@ -35,7 +35,7 @@
       <p>Bonnes pratiques : ne notez que ce qui est utile aux secours ; si la victime peut répondre, dites-lui ce que vous notez et pourquoi ; ne photographiez pas et ne partagez pas la fiche en dehors des secours ; effacez-la après la prise en charge.</p>
       <h2>Services extérieurs, seulement si vous les utilisez</h2>
       <ul>
-        <li><b>Carte des défibrillateurs</b> : avec votre accord, le navigateur donne votre position à l’appli, qui envoie une zone d’environ quelques centaines de mètres à data.gouv.fr pour obtenir la liste des appareils. Le fond de carte vient d’OpenStreetMap et la bibliothèque de carte (Leaflet) de unpkg.com. Le lien « itinéraire » ouvre Google Maps avec la position du défibrillateur choisi.</li>
+        <li><b>Carte des défibrillateurs</b> : avec votre accord, le navigateur donne votre position à l’appli, qui envoie une zone d’environ quelques centaines de mètres à data.gouv.fr pour obtenir la liste des appareils. Le fond de carte vient d’OpenStreetMap ; la bibliothèque de carte (Leaflet) est fournie avec l’appli. Le lien « itinéraire » ouvre Google Maps avec la position du défibrillateur choisi.</li>
         <li><b>Recherche à la voix</b> : la reconnaissance vocale de votre navigateur peut envoyer votre voix à son éditeur (Google, Apple) pour la transcrire.</li>
         <li><b>Hébergement</b> : comme tout site, GitHub Pages reçoit l’adresse IP des visiteurs pour livrer les pages et assurer la sécurité (voir la politique de confidentialité de GitHub).</li>
       </ul>

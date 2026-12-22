@@ -1,9 +1,9 @@
 :root {
   --rouge: #c8102e; --fond: #f6f5f2; --carte: #fff; --texte: #1b1b1f; --doux: #5d5f66;
-  --trait: #e2e0da; --note: #f1ede4; --lien: #0b5cad;
+  --trait: #e2e0da; --note: #f1ede4; --lien: #0b5cad; --rouge-texte: #c8102e;
 }
 @media (prefers-color-scheme: dark) {
-  :root { --fond: #121316; --carte: #1c1e23; --texte: #f1f1f3; --doux: #a6a9b1; --trait: #2e3138; --note: #25272d; --lien: #7db8f5; }
+  :root { --fond: #121316; --carte: #1c1e23; --texte: #f1f1f3; --doux: #a6a9b1; --trait: #2e3138; --note: #25272d; --lien: #7db8f5; --rouge-texte: #ff8a97; }
 }
 * { box-sizing: border-box; }
 html { -webkit-text-size-adjust: 100%; }
@@ -20,10 +20,10 @@ main { max-width: 720px; margin: 0 auto; padding: 16px; outline: none; }
 .appels a { flex: 1; text-decoration: none; background: var(--rouge); color: #fff; border-radius: 12px; text-align: center; padding: 6px 2px; line-height: 1.15; }
 .appels a b { display: block; font-size: 22px; }
 .appels a span { font-size: 11px; }
-.appels a.discret { background: none; color: var(--rouge); border: 2px solid var(--rouge); flex: .8; }
+.appels a.discret { background: none; color: var(--rouge-texte); border: 2px solid var(--rouge); flex: .8; }
 .onglets { bottom: 0; padding-bottom: env(safe-area-inset-bottom); }
 .onglets a { flex: 1; text-align: center; padding: 15px 2px; font-size: 13px; text-decoration: none; color: var(--doux); }
-.onglets a.actif { color: var(--rouge); font-weight: 700; box-shadow: inset 0 3px 0 var(--rouge); }
+.onglets a.actif { color: var(--rouge-texte); font-weight: 700; box-shadow: inset 0 3px 0 var(--rouge); }
 
 .avant { background: var(--note); border-left: 4px solid var(--rouge); padding: 10px 12px; border-radius: 8px; font-size: 15px; margin: 0 0 14px; }
 .recherche { display: flex; gap: 8px; margin-bottom: 14px; }
@@ -43,7 +43,7 @@ main { max-width: 720px; margin: 0 auto; padding: 16px; outline: none; }
 h2.section { font-size: 14px; text-transform: uppercase; letter-spacing: .05em; color: var(--doux); margin: 20px 0 8px; }
 
 .fiche h2 { font-size: 20px; margin: 22px 0 8px; padding-top: 12px; border-top: 2px solid var(--trait); }
-.fiche h3 { font-size: 18px; margin: 20px 0 6px; color: var(--rouge); }
+.fiche h3 { font-size: 18px; margin: 20px 0 6px; color: var(--rouge-texte); }
 .fiche p { margin: 8px 0; }
 .fiche ul { margin: 6px 0; padding-left: 22px; }
 .fiche li { margin: 7px 0; }
@@ -55,7 +55,7 @@ h2.section { font-size: 14px; text-transform: uppercase; letter-spacing: .05em; 
 details.comprendre { background: var(--carte); border: 1px solid var(--trait); border-radius: 12px; padding: 4px 14px; margin: 18px 0; }
 details.comprendre summary { cursor: pointer; padding: 10px 0; font-weight: 650; }
 .gestes { display: flex; flex-wrap: wrap; gap: 8px; margin: 10px 0 4px; }
-.gestes a { background: var(--carte); border: 1.5px solid var(--rouge); color: var(--rouge); border-radius: 999px; padding: 8px 14px; text-decoration: none; font-weight: 650; font-size: 15px; }
+.gestes a { background: var(--carte); border: 1.5px solid var(--rouge-texte); color: var(--rouge-texte); border-radius: 999px; padding: 8px 14px; text-decoration: none; font-weight: 650; font-size: 15px; }
 .source { font-size: 13px; color: var(--doux); border-top: 1px solid var(--trait); margin-top: 26px; padding-top: 10px; }
 
 #carte { height: 46vh; min-height: 260px; border-radius: 14px; border: 1px solid var(--trait); margin-bottom: 12px; background: var(--carte); }
@@ -109,7 +109,7 @@ svg.dessin { display: block; width: 100%; height: auto; border-radius: 14px; }
 .fete .carton { background: var(--carte); color: var(--texte); border-radius: 22px; padding: 26px 22px; text-align: center; max-width: 320px; width: 100%; animation: saut .5s ease; position: relative; }
 .fete .jeton { width: 130px; height: 130px; margin: 0 auto 8px; }
 .fete .piece { animation: tourne 1.6s cubic-bezier(.3,.6,.3,1) 1, flotte 2.4s ease-in-out 1.6s infinite; }
-.fete .grand { font-size: 30px; font-weight: 800; margin: 6px 0; color: var(--rouge); }
+.fete .grand { font-size: 30px; font-weight: 800; margin: 6px 0; color: var(--rouge-texte); }
 @keyframes tourne { from { transform: rotateY(0) scale(.4); } to { transform: rotateY(1080deg) scale(1); } }
 @keyframes flotte { 50% { transform: translateY(-6px) rotateY(18deg); } }
 .confettis { position: absolute; inset: 0; overflow: hidden; pointer-events: none; }
@@ -246,3 +246,15 @@ svg.dessin { display: block; width: 100%; height: auto; border-radius: 14px; }
 .gps .btn { font-size: 15px; padding: 10px 14px; }
 .gps-valeur { margin: 0 0 8px; }
 .gps-accord { background: var(--note); border-left: 4px solid var(--lien); border-radius: 8px; padding: 4px 12px; margin-top: 10px; font-size: 15px; }
+
+/* --- Nouvelle version disponible --- */
+.maj-appli { display: flex; align-items: center; justify-content: center; gap: 10px; flex-wrap: wrap; margin: 0; padding: 8px 16px; background: var(--note); border-bottom: 1px solid var(--trait); font-size: 15px; }
+.maj-appli[hidden] { display: none; }
+.maj-appli button { font: inherit; font-weight: 700; min-height: 44px; padding: 8px 16px; border: 0; border-radius: 10px; background: var(--texte); color: var(--fond); cursor: pointer; }
+
+/* --- Cibles tactiles confortables (44 px) et badge lisible en mode sombre --- */
+.back { min-width: 44px; min-height: 44px; }
+.outils-pas .lienbtn, .outils-pas a, .ecoute-geste { display: inline-flex; align-items: center; min-height: 44px; padding: 0 4px; }
+.bilan-suite a { display: inline-block; padding: 5px 0; }
+.liste .badge-2026 { color: #1b1b1f; }
+.bilan-etapes a:not(.btn) { display: inline-block; padding: 5px 0; }

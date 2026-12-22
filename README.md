@@ -47,7 +47,7 @@ Application : https://alexandremarce3-lgtm.github.io/aegis/app/
 - Relecture juridique des pages légales.
 - Mode Révision (fiches mémo, études de cas) et mode Formateur (déroulé, scénarios, grille d'évaluation, débriefing).
 - Audit complet d'accessibilité (contrastes, taille du texte, lecteur d'écran).
-- Voix enregistrées hors ligne : elles ne sont gardées qu'après une première écoute ; sans réseau, la voix de l'appareil prend le relais.
+- Voix enregistrées hors ligne : chaque phrase est gardée sur le téléphone après une première écoute ; pour les autres, sans réseau, la voix de l'appareil prend le relais.
 - Relecture de l'ensemble du contenu par un formateur : le statut est « à valider par un formateur ».
 
 Le détail est dans `docs/analyse-ecarts.md`.
@@ -62,7 +62,9 @@ Le détail est dans `docs/analyse-ecarts.md`.
 
 - HTML, CSS et JavaScript sans framework ni étape de compilation (`app/`).
 - Service worker pour le hors ligne (`app/sw.js`), manifeste PWA.
-- Leaflet (chargé depuis unpkg) pour la carte ; QR code généré dans l'appli par qrcode-generator (MIT, `app/lib/`) ; page de présentation `index.html` avec Tailwind CSS (CDN).
+- Leaflet (BSD-2, fourni dans `app/lib/leaflet/`) pour la carte ; QR code généré dans l'appli par qrcode-generator (MIT, `app/lib/`) ; page de présentation `index.html` avec Tailwind CSS compilé dans `presentation.css` (à régénérer si les classes de la page changent : `npx tailwindcss@3 --content index.html -o presentation.css --minify`).
+- Affichage immédiat depuis le téléphone, même si le réseau est faible ; une nouvelle version est proposée par un bandeau, jamais imposée pendant un pas à pas.
+- Écran gardé allumé pendant le pas à pas (Wake Lock), quand le téléphone le permet.
 - Outils : `outils/construire-donnees.mjs` (base `data/`), `outils/extraire-nouveautes.py` (passages surlignés des RTN, nécessite le PDF officiel et pdfplumber).
 - Base de connaissances `data/` : une fiche JSON par conduite à tenir et par geste, générée depuis les fiches officielles (`node outils/construire-donnees.mjs`).
 

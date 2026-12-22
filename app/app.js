@@ -159,7 +159,7 @@ function vueAccueil() {
   const Reco = window.SpeechRecognition || window.webkitSpeechRecognition;
   vue.innerHTML = `
     <p class="avant"><b>Urgence ?</b> Alertez d’abord les secours avec les boutons rouges en bas de l’écran.</p>
-    ${profil === 'jeune' ? '' : '<p class="vers-bilan"><a class="btn clair" href="#/bilan">🧭 Bilan : que vérifier, dans quel ordre ?</a><a class="btn clair" href="#/relais">📝 Fiche relais : la remplir à la main</a></p>'}
+    ${profil === 'jeune' ? '' : '<p class="vers-bilan"><a class="btn clair" href="#/bilan">🧭 Bilan : que vérifier, dans quel ordre&nbsp;?</a><a class="btn clair" href="#/relais">📝 Fiche relais : la remplir à la main</a></p>'}
     <div class="recherche">
       <input id="q" type="search" placeholder="Que se passe-t-il ?" autocomplete="off" aria-label="Décrire la situation">
       ${Reco ? '<button id="micro" class="micro" aria-label="Décrire la situation à la voix">🎤</button>' : ''}
@@ -249,7 +249,7 @@ function vueDae() {
     <p class="source">Données : Géo’DAE, base nationale des défibrillateurs (ministère de la Santé), Licence Ouverte 2.0, via data.gouv.fr. Un appareil peut être absent, déplacé ou inaccessible : fiez-vous aussi aux indications des secours. Fond de carte © OpenStreetMap.</p>`;
   const etat = $('#etatDae');
   let carte, calque;
-  const pret = Promise.all([charger('https://unpkg.com/leaflet@1.9.4/dist/leaflet.css', 'css'), charger('https://unpkg.com/leaflet@1.9.4/dist/leaflet.js', 'js')])
+  const pret = Promise.all([charger('lib/leaflet/leaflet.css', 'css'), charger('lib/leaflet/leaflet.js', 'js')])
     .then(() => {
       carte = L.map('carte').setView([46.6, 2.4], 5);
       L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', { maxZoom: 19, attribution: '© OpenStreetMap' }).addTo(carte);
@@ -365,4 +365,29 @@ document.addEventListener('click', (e) => {
   RELAIS.journal('Appel au ' + num);
 });
 route();
-if ('serviceWorker' in navigator && location.protocol === 'https:' || location.hostname === 'localhost') navigator.serviceWorker?.register('sw.js');
+
+/* ---------- Écran allumé pendant une intervention ----------
+   Pendant le pas à pas, l'écran ne se met pas en veille : on a les mains prises.
+   Sans effet sur les appareils qui ne le permettent pas. */
+let verrouEcran = null;
+const enIntervention = () => /^#\/s\//.test(location.hash);
+async function garderEcran() {
+  if (!enIntervention()) { verrouEcran?.release().catch(() => {}); verrouEcran = null; return; }
+  if (verrouEcran || document.hidden || !navigator.wakeLock) return;
+  try { verrouEcran = await navigator.wakeLock.request('screen'); verrouEcran.addEventListener('release', () => { verrouEcran = null; }); if (!enIntervention()) garderEcran(); } catch { verrouEcran = null; }
+}
+addEventListener('hashchange', garderEcran);
+document.addEventListener('visibilitychange', () => { if (!document.hidden) garderEcran(); });
+garderEcran();
+
+/* ---------- Hors ligne et mises à jour ----------
+   La nouvelle version est proposée, jamais imposée : pas de rechargement en pleine intervention. */
+if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost')) {
+  const dejaInstallee = !!navigator.serviceWorker.controller;
+  let nouvelle = false;
+  const proposer = () => { $('#maj').hidden = !nouvelle || enIntervention(); };
+  navigator.serviceWorker.addEventListener('controllerchange', () => { if (dejaInstallee) { nouvelle = true; proposer(); } });
+  addEventListener('hashchange', proposer);
+  $('#majBtn').addEventListener('click', () => location.reload());
+  navigator.serviceWorker.register('sw.js').catch(() => {});
+}

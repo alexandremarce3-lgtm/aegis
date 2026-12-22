@@ -39,3 +39,17 @@ test('chaque fichier chargé par l’appli porte le numéro de version du cache 
   assert.ok(refs.length > 10);
   for (const r of refs) assert.ok(r.endsWith('?v=' + v), r + ' devrait finir par ?v=' + v);
 });
+
+test('hors ligne : tous les fichiers chargés par l’appli sont gardés sur le téléphone, et ils existent', () => {
+  const sw = lire('app/sw.js'), html = lire('app/index.html');
+  const fichiers = [...sw.match(/FICHIERS = \[([^\]]+)\]/)[1].matchAll(/'([^']+)'/g)].map((m) => m[1]);
+  for (const f of fichiers) if (f !== './') assert.ok(statSync(new URL('app/' + f, racine)).size > 0, f);
+  for (const m of html.matchAll(/(?:src|href)="([^"#:?]+\.(?:js|css|svg|png|webmanifest))/g)) assert.ok(fichiers.includes(m[1]), m[1] + ' absent du cache hors ligne');
+  for (const m of lire('app/app.js').matchAll(/charger\('([^']+)'/g)) assert.ok(fichiers.includes(m[1]), m[1] + ' absent du cache hors ligne');
+});
+
+test('aucun script ni style chargé depuis un service extérieur', () => {
+  for (const p of ['app/index.html', 'app/app.js', 'app/recu.html', 'index.html']) {
+    assert.ok(!/(?:<script[^>]+src=|<link[^>]+rel="stylesheet"[^>]+href=|charger\()["']https?:/.test(lire(p)), p);
+  }
+});

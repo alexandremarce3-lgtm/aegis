@@ -251,10 +251,12 @@ function vueDae() {
   let carte, calque;
   const pret = Promise.all([charger('lib/leaflet/leaflet.css', 'css'), charger('lib/leaflet/leaflet.js', 'js')])
     .then(() => {
-      carte = L.map('carte').setView([46.6, 2.4], 5);
+      if (!$('#carte')) return; // écran quitté pendant le chargement
+      carte = L.map('carte', { zoomControl: false }).setView([46.6, 2.4], 5);
+      L.control.zoom({ zoomInTitle: 'Agrandir', zoomOutTitle: 'Réduire' }).addTo(carte);
       L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', { maxZoom: 19, attribution: '© OpenStreetMap' }).addTo(carte);
       calque = L.layerGroup().addTo(carte);
-    }).catch(() => { $('#carte').hidden = true; });
+    }).catch(() => { if ($('#carte')) $('#carte').hidden = true; });
 
   async function autour(lat, lon) {
     etat.textContent = 'Recherche des défibrillateurs autour de vous...';
@@ -275,6 +277,7 @@ function vueDae() {
     afficher(lat, lon, lignes);
   }
   async function afficher(lat, lon, lignes) {
+    if (!$('#listeDae')) return; // écran quitté pendant la recherche
     etat.textContent = lignes.length > 1 ? `Les ${lignes.length} défibrillateurs les plus proches, du plus près au plus loin.` : lignes.length ? 'Un seul défibrillateur connu dans les environs.' : 'Aucun défibrillateur connu à moins de 2 km environ.';
     const txt = (r) => [[r.c_adr_num, r.c_adr_voie].filter(Boolean).join(' '), r.c_com_nom].filter(Boolean).join(', ');
     const acces = (r) => [r.c_acc, r.c_acc_complt, r.c_dispo_horaires && r.c_dispo_horaires !== 'Mo-Su off' && (r.c_dispo_horaires === '24/7' ? 'Accessible 24 h/24' : 'Horaires : ' + r.c_dispo_horaires)].filter(Boolean).join(' · ');
@@ -284,7 +287,8 @@ function vueDae() {
       calque.clearLayers();
       L.circleMarker([lat, lon], { radius: 8, color: '#0b5cad', fillOpacity: .9 }).addTo(calque).bindPopup('Vous êtes ici');
       for (const r of lignes) L.marker([r.c_lat_coor1, r.c_long_coor1]).addTo(calque).bindPopup(`<b>${esc(r.c_nom || 'Défibrillateur')}</b><br>${esc(txt(r))}<br>${esc(acces(r))}`);
-      carte.setView([lat, lon], 16);
+      // Cadrage sur vous et les 3 appareils les plus proches : même loin, ils restent visibles.
+      carte.fitBounds([[lat, lon], ...lignes.slice(0, 3).map((r) => [r.c_lat_coor1, r.c_long_coor1])], { maxZoom: 16, padding: [44, 44] });
     }
   }
   const chercherIci = () => { etat.textContent = 'Localisation en cours...'; localiser((p) => autour(p.lat, p.lon), () => { etat.textContent = 'Localisation refusée ou impossible. Autorisez la localisation pour voir les défibrillateurs proches.'; }); };

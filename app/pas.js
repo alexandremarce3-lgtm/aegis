@@ -15,6 +15,7 @@
   const blocInfo = (info) => info.map((b) => `<div class="repere">${corpsAction({ blocs: b }, false)}</div>`).join('');
   const blocGestes = (e) => e.gestes.map((g, k) => `<section class="geste-detail"><h3>${esc(g.titre)} <button class="lienbtn ecoute-geste" data-g="${k}">🔊 Écouter</button></h3>
       ${g.onglets.length > 1 ? `<div class="onglets-geste">${g.onglets.map((o, j) => `<button data-g="${k}" data-o="${j}" class="${j === 0 ? 'actif' : ''}">${esc(o.t)}</button>`).join('')}</div>` : (g.onglets[0].t ? `<p class="meta">${esc(g.onglets[0].t)}</p>` : '')}
+      ${plancheGeste(g.fiche)}
       <div class="contenu-geste" data-g="${k}">${rendre(g.onglets[0].blocs)}</div>
       <p class="meta"><a href="#/fiche/${g.fiche}">Fiche technique complète</a></p></section>`).join('');
   const outils = (e) => `${e.appel ? '<div class="appel-etape"><a href="tel:15">📞 15</a><a href="tel:18">📞 18</a><a href="tel:112">📞 112</a></div>' : ''}
@@ -86,6 +87,8 @@
     vue.querySelectorAll('.onglets-geste button').forEach((b) => b.addEventListener('click', () => {
       const g = e.gestes[+b.dataset.g];
       b.parentNode.querySelectorAll('button').forEach((x) => x.classList.toggle('actif', x === b));
+      // Les dessins montrent le geste chez l'adulte (premier onglet) : ils disparaissent pour l'enfant et le nourrisson.
+      b.closest('.geste-detail').querySelectorAll('.planche-geste, .dessin-avalider').forEach((x) => { x.hidden = b.dataset.o !== '0'; });
       vue.querySelector(`.contenu-geste[data-g="${b.dataset.g}"]`).innerHTML = rendre(g.onglets[+b.dataset.o].blocs);
     }));
     vue.querySelectorAll('.ecoute-geste').forEach((b) => b.addEventListener('click', () => {

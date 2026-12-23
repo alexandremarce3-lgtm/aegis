@@ -3,11 +3,11 @@
 // En intervention, un réseau faible ne doit jamais retarder l'affichage d'un geste.
 // À chaque ouverture avec du réseau, le navigateur compare ce fichier à celui du site : si le
 // numéro ci-dessous a changé, tous les fichiers sont repris d'un bloc et l'appli propose d'actualiser.
-const CACHE = 'aegis-v25';
+const CACHE = 'aegis-v26';
 // Voix : le nom de chaque fichier est l'empreinte de sa phrase, il ne change donc jamais de contenu.
 // Elles sont gardées à part pour ne pas être perdues à chaque mise à jour.
 const VOIX = 'aegis-voix';
-const FICHIERS = ['./', 'index.html', 'style.css', 'app.js', 'fiches.js', 'nouveautes.js', 'oreille.js', 'voix.js', 'situations.js', 'jeune.js', 'dessins.js', 'icon-180.png', 'icon-512.png', 'questions.js', 'formation.js', 'parcours.js', 'pas.js', 'bilan.js', 'lib/qrcode.js', 'relais.js', 'relais-vue.js', 'legal.js', 'recu.html', 'manifest.webmanifest', 'icon.svg', 'lib/leaflet/leaflet.js', 'lib/leaflet/leaflet.css', 'lib/leaflet/images/marker-icon.png', 'lib/leaflet/images/marker-icon-2x.png', 'lib/leaflet/images/marker-shadow.png'];
+const FICHIERS = ['./', 'index.html', 'style.css', 'app.js', 'fiches.js', 'nouveautes.js', 'oreille.js', 'voix.js', 'situations.js', 'jeune.js', 'dessins.js', 'gestes-dessins.js', 'icon-180.png', 'icon-512.png', 'questions.js', 'formation.js', 'parcours.js', 'pas.js', 'bilan.js', 'lib/qrcode.js', 'relais.js', 'relais-vue.js', 'legal.js', 'recu.html', 'manifest.webmanifest', 'icon.svg', 'lib/leaflet/leaflet.js', 'lib/leaflet/leaflet.css', 'lib/leaflet/images/marker-icon.png', 'lib/leaflet/images/marker-icon-2x.png', 'lib/leaflet/images/marker-shadow.png'];
 
 self.addEventListener('install', (e) => e.waitUntil(caches.open(CACHE).then((c) => c.addAll(FICHIERS.map((f) => new Request(f, { cache: 'reload' })))).then(() => self.skipWaiting())));
 self.addEventListener('activate', (e) => e.waitUntil(caches.keys().then((k) => Promise.all(k.filter((x) => x.startsWith('aegis-') && x !== CACHE && x !== VOIX).map((x) => caches.delete(x)))).then(() => self.clients.claim())));

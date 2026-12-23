@@ -113,6 +113,7 @@ function vueFiche(id, ancre, opt = {}) {
     ${f.type === 'PR' && !opt.avant ? '<p class="avant">Mettez-vous en sécurité, puis alertez ou faites alerter les secours : <b>15</b>, <b>18</b> ou <b>112</b>.</p>' : ''}
     ${opt.replie ? '<details class="comprendre"><summary>La conduite à tenir complète (texte pour les plus grands, à lire avec un adulte)</summary>' : ''}
     ${bandeauVersion(f)}
+    ${profil === 'jeune' ? '' : plancheGeste(id)}
     <div class="agir">${rendre(f.blocks.slice(d))}</div>
     ${opt.replie ? '</details>' : ''}
     ${lies ? `<h2>Les gestes</h2><div class="gestes">${lies}</div>` : ''}
@@ -168,7 +169,9 @@ function vueAccueil() {
     <p class="etat" id="etat" aria-live="polite"></p>
     <div id="resultats"></div>
     <div class="grille" id="grille">${SITUATIONS.map((s) => (profil === 'jeune' && DESSINS[s.id] ? `<a class="tuile illustree" href="${lienSituation(s)}">${DESSINS[s.id]}${esc(s.label)}</a>` : `<a class="tuile" href="${lienSituation(s)}"><i>${s.icon}</i>${esc(s.label)}</a>`)).join('')}</div>
-    <p class="mode-enfant"><button class="btn clair" id="modeEnfant">${profil === 'jeune' ? '🧑 Revenir au mode 10 ans et plus' : '🧒 Mode enfant (moins de 10 ans)'}</button></p>`;
+    <p class="mode-enfant"><button class="btn clair" id="modeEnfant">${profil === 'jeune' ? '🧑 Revenir au mode 10 ans et plus' : '🧒 Mode enfant (moins de 10 ans)'}</button></p>
+    <div class="hors-ligne" id="horsLigne" role="status" hidden></div>`;
+  etatHorsLigne();
   $('#modeEnfant').addEventListener('click', () => { profil = profil === 'jeune' ? 'grand' : 'jeune'; memo.ecrire('profil', profil); route(); scrollTo(0, 0); });
   const q = $('#q'), out = $('#resultats'), etat = $('#etat');
   const maj = (auto) => {
@@ -340,6 +343,24 @@ function vueProfil() {
   vue.querySelectorAll('[data-p]').forEach((a) => a.addEventListener('click', (e) => { e.preventDefault(); profil = a.dataset.p; memo.ecrire('profil', profil); route(); }));
 }
 
+/* ---------- Prêt hors ligne, et installation sur l'écran d'accueil ----------
+   Sur iPhone, Safari peut effacer les données d'un site peu visité : installer l'appli évite de la perdre. */
+let invite = null;
+addEventListener('beforeinstallprompt', (e) => { e.preventDefault(); invite = e; etatHorsLigne(); });
+addEventListener('appinstalled', () => { invite = null; etatHorsLigne(); });
+async function etatHorsLigne() {
+  if (!('serviceWorker' in navigator) || !window.caches) return;
+  let pret = false;
+  try { pret = (await Promise.all(['fiches.js', 'pas.js', 'gestes-dessins.js'].map((f) => caches.match(f, { ignoreSearch: true })))).every(Boolean); } catch { /* stockage refusé */ }
+  const z = $('#horsLigne');
+  if (!z || !pret) return;
+  const installee = matchMedia('(display-mode: standalone)').matches || navigator.standalone;
+  const ios = /iPhone|iPad|iPod/.test(navigator.userAgent);
+  z.innerHTML = `<p>✓ Prêt hors ligne : les fiches et les gestes s’affichent sans réseau.</p>${installee ? '' : invite ? '<button class="btn clair" id="installer">Installer sur l’écran d’accueil</button>' : ios ? '<p>Pour garder Aegis sur cet iPhone : bouton Partager, puis « Sur l’écran d’accueil ».</p>' : ''}`;
+  z.hidden = false;
+  $('#installer')?.addEventListener('click', async () => { const i = invite; invite = null; await i.prompt(); etatHorsLigne(); });
+}
+
 /* ---------- Navigation ---------- */
 function titre(t, retour) { $('#titre').textContent = t; $('#back').hidden = !retour; $('#maison').hidden = !retour; document.title = t === 'Aegis - premiers secours' ? t : t + ' - Aegis'; }
 $('#back').addEventListener('click', () => (history.length > 1 ? history.back() : (location.hash = '#/')));
@@ -398,4 +419,5 @@ if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.
   addEventListener('hashchange', proposer);
   $('#majBtn').addEventListener('click', () => location.reload());
   navigator.serviceWorker.register('sw.js').catch(() => {});
+  navigator.serviceWorker.ready.then(etatHorsLigne);
 }

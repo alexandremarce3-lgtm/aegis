@@ -259,3 +259,7 @@ svg.dessin { display: block; width: 100%; height: auto; border-radius: 14px; }
 .liste .badge-2026 { color: #1b1b1f; }
 .bilan-etapes a:not(.btn) { display: inline-block; padding: 5px 0; }
 #carte .leaflet-control-zoom a { width: 44px; height: 44px; line-height: 44px; }
+
+.raccourci { display: block; width: 100%; margin: 0 0 18px; font: inherit; font-size: 21px; font-weight: 700; line-height: 1.25; text-align: left; background: var(--carte); color: var(--texte); border: 2.5px solid var(--rouge); border-radius: 16px; padding: 18px 16px; cursor: pointer; }
+.raccourci small { display: block; font-size: 14px; font-weight: 400; margin-top: 6px; color: var(--doux); }
+.mode-enfant { margin: 18px 0 8px; text-align: center; }

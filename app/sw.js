@@ -3,7 +3,7 @@
 // En intervention, un réseau faible ne doit jamais retarder l'affichage d'un geste.
 // À chaque ouverture avec du réseau, le navigateur compare ce fichier à celui du site : si le
 // numéro ci-dessous a changé, tous les fichiers sont repris d'un bloc et l'appli propose d'actualiser.
-const CACHE = 'aegis-v24';
+const CACHE = 'aegis-v25';
 // Voix : le nom de chaque fichier est l'empreinte de sa phrase, il ne change donc jamais de contenu.
 // Elles sont gardées à part pour ne pas être perdues à chaque mise à jour.
 const VOIX = 'aegis-voix';

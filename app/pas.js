@@ -35,6 +35,8 @@
     } else {
       h = `${corpsAction(e, true)}${blocInfo(e.info)}${outils(e)}${blocGestes(e)}`;
     }
+    // Raccourci : perte de connaissance et absence de respiration déjà constatées, on va droit à l'alerte puis au massage.
+    if (etat.id === 'arret' && !etat.hist.length && e) h = `<button class="raccourci" id="raccourci">Déjà vérifié : elle ne répond pas et ne respire pas, ou pas normalement<small>Passer à l’alerte et au massage cardiaque →</small></button>${h}`;
     const dernier = e && e.type !== 'choix' && !suivantExiste();
     vue.innerHTML = `<article class="fiche pas">
       ${h}
@@ -66,6 +68,13 @@
     $('#prec')?.addEventListener('click', () => { etat.cadres = etat.hist.pop(); afficher(); });
     $('#suiv')?.addEventListener('click', () => { noterEtape(e); avancer(); });
     $('#debut')?.addEventListener('click', () => demarrer(etat.id));
+    $('#raccourci')?.addEventListener('click', () => {
+      const o = optionSansRespiration(compile.arret.etapes);
+      RELAIS.journal(o.t);
+      etat.hist.push(copie());
+      etat.cadres = [{ etapes: o.etapes, i: 0 }];
+      afficher();
+    });
     vue.querySelectorAll('.option').forEach((b) => b.addEventListener('click', () => {
       const o = e.options[+b.dataset.k];
       RELAIS.journal(o.t);
@@ -94,6 +103,7 @@
       try { audio ||= new (window.AudioContext || window.webkitAudioContext)(); audio.resume(); } catch {}
       b.textContent = '⏸ Arrêter le rythme'; voyant.hidden = false;
       const bip = () => {
+        navigator.vibrate?.(60);
         voyant.classList.remove('bat'); void voyant.offsetWidth; voyant.classList.add('bat');
         if (!audio) return;
         const o = audio.createOscillator(), g = audio.createGain();
@@ -118,6 +128,15 @@
     });
   }
   const fmt = (s) => `${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}`;
+
+  // Retrouve dans le parcours officiel la branche « ne respire pas » : le raccourci n'a aucune étape à lui.
+  function optionSansRespiration(etapes) {
+    for (const e of etapes) for (const o of e.options || []) {
+      if (o.t.startsWith('Si la victime ne respire pas ou si la respiration est anormale')) return o;
+      const r = optionSansRespiration(o.etapes); if (r) return r;
+    }
+    return null;
+  }
 
   function demarrer(id) {
     compile ||= (() => { const r = compilerParcours(FICHES); if (r.erreurs.length) console.error('Parcours :', r.erreurs); return r.parcours; })();

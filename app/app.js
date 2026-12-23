@@ -53,7 +53,8 @@ function suivante() {
 function parler(phrases) { taire(); aLire = phrases.filter(Boolean); suivante(); }
 addEventListener('hashchange', taire);
 
-let profil = memo.lire('profil', null); // 'jeune' (moins de 10 ans) ou 'grand'
+// 'grand' par défaut : en urgence, aucune question ne passe avant les situations. 'jeune' (moins de 10 ans) se choisit depuis l'accueil.
+let profil = memo.lire('profil', 'grand');
 
 // Gestes liés : les fiches qui suivent une procédure jusqu'à la procédure suivante.
 const LIES = {};
@@ -166,7 +167,9 @@ function vueAccueil() {
     </div>
     <p class="etat" id="etat" aria-live="polite"></p>
     <div id="resultats"></div>
-    <div class="grille" id="grille">${SITUATIONS.map((s) => (profil === 'jeune' && DESSINS[s.id] ? `<a class="tuile illustree" href="${lienSituation(s)}">${DESSINS[s.id]}${esc(s.label)}</a>` : `<a class="tuile" href="${lienSituation(s)}"><i>${s.icon}</i>${esc(s.label)}</a>`)).join('')}</div>`;
+    <div class="grille" id="grille">${SITUATIONS.map((s) => (profil === 'jeune' && DESSINS[s.id] ? `<a class="tuile illustree" href="${lienSituation(s)}">${DESSINS[s.id]}${esc(s.label)}</a>` : `<a class="tuile" href="${lienSituation(s)}"><i>${s.icon}</i>${esc(s.label)}</a>`)).join('')}</div>
+    <p class="mode-enfant"><button class="btn clair" id="modeEnfant">${profil === 'jeune' ? '🧑 Revenir au mode 10 ans et plus' : '🧒 Mode enfant (moins de 10 ans)'}</button></p>`;
+  $('#modeEnfant').addEventListener('click', () => { profil = profil === 'jeune' ? 'grand' : 'jeune'; memo.ecrire('profil', profil); route(); scrollTo(0, 0); });
   const q = $('#q'), out = $('#resultats'), etat = $('#etat');
   const maj = (auto) => {
     const r = chercher(q.value);
@@ -316,6 +319,7 @@ function vueApropos() {
     <p>Profil actuel : <b>${profil === 'jeune' ? 'moins de 10 ans' : '10 ans et plus'}</b>. <button class="btn" id="changer">Changer</button></p>
     <h3>Numéros d’urgence</h3>
     <p><a href="#/fiche/alerte">Voir la fiche « Alerte »</a> : 15, 18, 112 et 114.</p>
+    <p>Le bouton 114 ouvre un SMS. Le 114 est aussi joignable en visio et par tchat sur <a href="https://www.urgence114.fr">urgence114.fr</a>.</p>
     <h3>Vie privée</h3>
     <p>Pas de compte, pas de publicité : Aegis n’envoie rien vous concernant. Ce que vous saisissez (profil, quiz, fiche relais effacée après 24 heures) reste sur votre téléphone.</p>
     <p>Deux fonctions ont besoin d’un service extérieur. Pour afficher les défibrillateurs, l’appli envoie la zone où vous vous trouvez (un carré de quelques centaines de mètres) à data.gouv.fr, et le fond de carte vient d’OpenStreetMap. Le micro utilise la reconnaissance vocale de votre navigateur, qui peut envoyer votre voix à son éditeur (Google ou Apple) pour la transcrire. Si vous n’utilisez ni la carte ni le micro, rien ne sort de votre téléphone.</p>
@@ -327,7 +331,7 @@ function vueApropos() {
   scrollTo(0, 0);
 }
 
-/* ---------- Choix du profil (premier lancement) ---------- */
+/* ---------- Choix du profil (depuis la page À propos) ---------- */
 function vueProfil() {
   titre('Aegis - premiers secours', false);
   vue.innerHTML = `<h2 class="section">Bienvenue</h2><p>Qui utilise l’appli ?</p>
@@ -362,11 +366,11 @@ addEventListener('hashchange', route);
 RELAIS.purger(); // efface les fiches relais de plus de 24 heures
 // Les appels passés depuis l'appli sont notés dans le déroulé de la fiche relais.
 document.addEventListener('click', (e) => {
-  const a = e.target.closest('a[href^="tel:"]');
+  const a = e.target.closest('a[href^="tel:"], a[href^="sms:"]');
   if (!a) return;
-  const num = a.getAttribute('href').slice(4), d = RELAIS.ouvrir();
+  const [mode, num] = a.getAttribute('href').split(':'), d = RELAIS.ouvrir();
   if (!d.alerte.heure) { d.alerte.heure = RELAIS.hm(Date.now()); d.alerte.numero = num; RELAIS.ecrire(d); }
-  RELAIS.journal('Appel au ' + num);
+  RELAIS.journal((mode === 'sms' ? 'SMS au ' : 'Appel au ') + num);
 });
 route();
 

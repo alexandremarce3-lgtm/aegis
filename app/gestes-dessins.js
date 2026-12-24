@@ -29,11 +29,11 @@
           <path d="M152 129h16" stroke="${T}" stroke-width="2"/><path d="M146 166q-10 14 -34 20M174 166q10 14 34 20" fill="none" stroke="${T}" stroke-width="2" opacity=".45"/>
           <circle cx="160" cy="146" r="25" fill="none" stroke="${R}" stroke-width="4" stroke-dasharray="7 6"/>
           <path d="M188 146h44" stroke="${R}" stroke-width="3"/>${texte(238, 141, 'moitié', { a: 'start', s: 14 })}${texte(238, 158, 'inférieure', { a: 'start', s: 14 })}${texte(238, 175, 'du sternum', { a: 'start', s: 14 })}` },
-      { p: 'tendre les bras et verrouiller les coudes', titre: 'Adulte : bras tendus, à la verticale', alt: 'Vue de profil : le secouriste est à genoux contre la victime, les épaules au-dessus des mains, les bras tendus. Il appuie verticalement.',
+      { p: 'tendre les bras et verrouiller les coudes', titre: 'Adulte : bras tendus, à la verticale', alt: 'Vue de profil : le secouriste est à genoux contre la victime, les épaules au-dessus des mains, les bras tendus. Il appuie verticalement, d’environ 5 centimètres, 6 au plus.',
         svg: `${sol}${ligne([[214, 108], [186, 168], [238, 170]], 19, SP)}${victimeDos}${ligne([[146, 62], [214, 106]], 30, S)}
           ${ligne([[142, 60], [130, 44]], 12, PEAU)}${rond(124, 34, 17, PEAU)}<path d="M110 27a17 17 0 0 1 31 6q-14 2 -20 -9q-4 5 -11 3z" fill="${CHEV}" stroke="${T}" stroke-width="2"/>
           ${ligne([[140, 64], [138, 124]], 13, S)}${ligne([[138, 112], [138, 130]], 11, PEAU)}<rect x="124" y="129" width="28" height="11" rx="5" fill="${PEAU}" stroke="${T}" stroke-width="2.5"/>
-          ${fleche('M100 82V122')}${texte(56, 98, 'environ', { s: 14 })}${texte(56, 116, '5 cm', { s: 18, c: R })}` },
+          ${fleche('M100 82V122')}${texte(56, 98, 'environ', { s: 14 })}${texte(56, 116, '5 cm', { s: 18, c: R })}${texte(56, 132, '(6 au plus)', { s: 13 })}` },
     ],
     'position-laterale-de-securite-pls': [
       { p: 'placer le bras de la victime, situé du côté secouriste', titre: '1. Le bras de votre côté', alt: 'Vue de dessus : le bras de la victime situé côté secouriste est à angle droit du corps, coude plié, paume vers le haut.',
@@ -46,10 +46,10 @@
           ${ligne([[176, 64], [226, 36], [262, 66]], 18, VP)}${ligne([[110, 60], [108, 92], [78, 106]], 13, V)}${main(68, 104, 9)}
           ${ligne([[158, 196], [112, 150], [76, 116]], 13, S)}${main(70, 112, 7)}${ligne([[186, 196], [220, 120], [224, 60]], 13, S)}${main(225, 50, 9)}
           <circle cx="66" cy="107" r="19" fill="none" stroke="${R}" stroke-width="3.5"/><circle cx="226" cy="44" r="21" fill="none" stroke="${R}" stroke-width="3.5"/>${texte(262, 180, 'secouriste', { s: 14, c: S })}` },
-      { p: 'tirer sur la jambe relevée de la victime', titre: '3. Tirer le genou vers vous', alt: 'Vue de dessus : la jambe relevée est tirée vers le secouriste, la victime pivote d’un seul bloc jusqu’à ce que le genou touche le sol.',
+      { p: 'tirer sur la jambe relevée de la victime', titre: '3. Tirer le genou vers vous', alt: 'Vue de dessus : une main du secouriste reste contre l’oreille de la victime, l’autre tire la jambe relevée vers lui. La victime pivote d’un seul bloc jusqu’à ce que le genou touche le sol.',
         svg: `${ligne([[176, 86], [236, 90], [294, 92]], 18, VP)}${ligne([[104, 98], [104, 146], [62, 146]], 13, V)}${main(54, 146, 9)}<rect x="86" y="58" width="98" height="46" rx="20" fill="${V}" stroke="${T}" stroke-width="2.5"/>${teteDessus(58, 84)}
           ${ligne([[178, 80], [232, 104], [262, 88]], 18, VP)}${ligne([[114, 72], [104, 104], [78, 114]], 13, V)}${main(68, 110, 9)}
-          ${ligne([[196, 198], [222, 152], [230, 118]], 13, S)}${main(231, 110, 9)}${fleche('M262 112Q270 146 250 168')}${fleche('M150 34Q190 26 186 50')}` },
+          ${ligne([[150, 198], [110, 156], [78, 122]], 13, S)}${main(72, 118, 7)}${ligne([[196, 198], [222, 152], [230, 118]], 13, S)}${main(231, 110, 9)}${fleche('M262 112Q270 146 250 168')}${fleche('M150 34Q190 26 186 50')}` },
       { p: 'ajuster la jambe de la victime située au-dessus', titre: '4. Stable, hanche et genou à angle droit, bouche ouverte', alt: 'Vue de dessus : la victime est sur le côté, tournée vers le secouriste. Hanche et genou de la jambe du dessus sont à angle droit. La main est sous la joue, la bouche est ouverte.',
         svg: `${ligne([[180, 74], [240, 80], [298, 84]], 18, VP)}${ligne([[104, 78], [104, 132], [58, 132]], 13, V)}${main(50, 132, 9)}<rect x="88" y="50" width="100" height="40" rx="19" fill="${V}" stroke="${T}" stroke-width="2.5"/>
           ${ligne([[180, 76], [184, 142], [244, 142]], 18, VP)}<path d="M196 90v40h40" fill="none" stroke="${R}" stroke-width="3.5" stroke-dasharray="6 5"/>

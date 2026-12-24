@@ -1,212 +1,198 @@
-<!DOCTYPE html>
-<html lang="fr" class="scroll-smooth">
+<!doctype html>
+<html lang="fr">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Aegis - Application de Premiers Secours</title>
-    <!-- Favicon officiel Aegis -->
-    <link rel="icon" type="image/png" href="icon-512.png">
-    <meta name="description" content="Aegis, application gratuite et open source d'aide aux premiers secours, à partir des références nationales PSC. Hors ligne, sans compte, sans publicité.">
-    <meta name="theme-color" content="#0f172a">
-    <!-- Mise en forme : Tailwind CSS compilé dans le dépôt (aucun service extérieur) -->
-    <link rel="stylesheet" href="presentation.css">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Aegis - l’aide aux premiers secours, une étape à la fois</title>
+<meta name="description" content="Aegis redonne un cadre au témoin d’un accident : le geste officiel, une étape à la fois, puis une fiche à montrer aux secours. Gratuit, sans compte, utilisable sans réseau.">
+<meta name="theme-color" content="#c8102e">
+<meta name="color-scheme" content="light dark">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="fr_FR">
+<meta property="og:title" content="Aegis - l’aide aux premiers secours, une étape à la fois">
+<meta property="og:description" content="Un cadre pour le témoin d’un accident, puis une fiche à montrer aux secours.">
+<meta property="og:image" content="https://alexandremarce3-lgtm.github.io/aegis/presentation/partage.jpg">
+<link rel="icon" href="app/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icon-180.png">
+<link rel="stylesheet" href="presentation.css?v=26">
 </head>
-<body class="bg-slate-900 text-slate-100 font-sans antialiased selection:bg-red-500 selection:text-white">
+<body>
+<a class="saut" href="#contenu">Aller au contenu</a>
 
-    <!-- En-tête / Hero Section -->
-    <header class="relative overflow-hidden bg-slate-900 py-20 px-4 text-center border-b border-slate-800">
-        <div class="max-w-4xl mx-auto relative z-10">
-            
-            <!-- Logo Aegis avec son liseré -->
-            <div class="mb-6 flex justify-center">
-                <img src="icon-512.png" alt="Logo Aegis" class="w-28 h-28 md:w-36 md:h-36 drop-shadow-[0_10px_25px_rgba(239,68,68,0.3)] rounded-3xl p-2 bg-slate-900/80 border border-red-500/30">
-            </div>
+<header class="haut">
+  <div class="cadre">
+    <a class="marque" href="#contenu"><img src="app/icon.svg" width="34" height="34" alt="">Aegis</a>
+    <nav aria-label="Sections">
+      <a href="#video">Vidéo</a>
+      <a href="#deroule">Exemple</a>
+      <a href="#sources">Sources</a>
+      <a href="#installer">Installer</a>
+    </nav>
+    <a class="ouvrir" href="https://alexandremarce3-lgtm.github.io/aegis/app/">Ouvrir l’application</a>
+  </div>
+</header>
 
-            <span class="inline-block bg-red-500/10 text-red-400 border border-red-500/20 text-xs font-bold uppercase tracking-widest px-4 py-1.5 rounded-full mb-4">
-                🛡️ Secours Protecteur & Citoyen
-            </span>
-            
-            <h1 class="text-4xl md:text-6xl font-black tracking-tight text-white mb-6">
-                Sauvez des vies avec <span class="text-red-500">Aegis</span>
-            </h1>
-            
-            <p class="text-lg md:text-xl text-slate-300 max-w-2xl mx-auto font-normal leading-relaxed mb-10">
-                Guide d'intervention d'urgence instantané. L'application mobile qui vous accompagne pas à pas face aux situations critiques pour réagir avec sang-froid et efficacité.
-            </p>
-            
-            <div class="flex flex-wrap justify-center gap-4">
-                <a href="https://alexandremarce3-lgtm.github.io/aegis/app/" class="bg-red-600 hover:bg-red-500 text-white font-bold px-8 py-4 rounded-xl shadow-lg shadow-red-600/30 transition-all duration-200 transform hover:-translate-y-0.5">
-                    Lancer la Web App
-                </a>
-                <a href="https://github.com/alexandremarce3-lgtm/aegis" target="_blank" rel="noopener noreferrer" class="bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700 font-semibold px-8 py-4 rounded-xl transition-all duration-200">
-                    Voir sur GitHub
-                </a>
-            </div>
-        </div>
-    </header>
+<div class="urgence" role="region" aria-label="Numéros d’urgence">
+  <div class="cadre">
+    <p>Une urgence en ce moment ? Appelez.</p>
+    <a href="tel:15"><b>15</b> SAMU</a>
+    <a href="tel:18"><b>18</b> Pompiers</a>
+    <a href="tel:112"><b>112</b> Europe</a>
+    <a class="sms" href="sms:114" aria-label="114, par SMS, pour les personnes sourdes, malentendantes ou qui ne peuvent pas parler"><b>114</b> par SMS</a>
+  </div>
+</div>
 
-    <!-- Fonctionnalités -->
-    <main class="max-w-6xl mx-auto px-4 py-20">
-        <div class="text-center mb-16">
-            <h2 class="text-3xl font-bold tracking-tight text-white mb-4">Pourquoi choisir Aegis ?</h2>
-            <p class="text-slate-400 max-w-xl mx-auto">Conçu pour être rapide, intuitif et vital dans les moments où chaque seconde compte.</p>
-        </div>
+<main id="contenu" tabindex="-1">
 
-        <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
-            <!-- Carte 1 -->
-            <div class="bg-slate-800/50 hover:bg-slate-800 border border-slate-700/60 p-6 rounded-2xl transition-all duration-300">
-                <div class="w-12 h-12 rounded-xl bg-red-500/10 text-red-500 flex items-center justify-center text-xl font-bold mb-4 border border-red-500/20">⚡</div>
-                <h3 class="font-bold text-lg text-white mb-2">Intervention Pas à Pas</h3>
-                <p class="text-slate-400 text-sm leading-relaxed">Instructions claires pour la RCP (réanimation cardio-pulmonaire), l'étouffement, les hémorragies et autres urgences vitales.</p>
-            </div>
-            <!-- Carte 2 -->
-            <div class="bg-slate-800/50 hover:bg-slate-800 border border-slate-700/60 p-6 rounded-2xl transition-all duration-300">
-                <div class="w-12 h-12 rounded-xl bg-red-500/10 text-red-500 flex items-center justify-center text-xl font-bold mb-4 border border-red-500/20">📞</div>
-                <h3 class="font-bold text-lg text-white mb-2">Appel d'Urgence Direct</h3>
-                <p class="text-slate-400 text-sm leading-relaxed">Boutons d'alerte toujours visibles vers les services de secours : 15, 18, 112 et 114.</p>
-            </div>
-            <!-- Carte 3 -->
-            <div class="bg-slate-800/50 hover:bg-slate-800 border border-slate-700/60 p-6 rounded-2xl transition-all duration-300">
-                <div class="w-12 h-12 rounded-xl bg-red-500/10 text-red-500 flex items-center justify-center text-xl font-bold mb-4 border border-red-500/20">📍</div>
-                <h3 class="font-bold text-lg text-white mb-2">Localisation des DAE</h3>
-                <p class="text-slate-400 text-sm leading-relaxed">Carte interactive répertoriant les défibrillateurs automatisés externes les plus proches.</p>
-            </div>
-            <!-- Carte 4 -->
-            <div class="bg-slate-800/50 hover:bg-slate-800 border border-slate-700/60 p-6 rounded-2xl transition-all duration-300">
-                <div class="w-12 h-12 rounded-xl bg-red-500/10 text-red-500 flex items-center justify-center text-xl font-bold mb-4 border border-red-500/20">🧠</div>
-                <h3 class="font-bold text-lg text-white mb-2">Quizz de Rappel</h3>
-                <p class="text-slate-400 text-sm leading-relaxed">Entraînez-vous régulièrement pour maintenir vos connaissances et réflexes à jour.</p>
-            </div>
-        </div>
+<section class="ouverture">
+  <div class="cadre">
+    <div>
+      <h1>Quand la panique efface tout, il reste un fil à suivre.</h1>
+      <p class="chapo">Aegis est une application gratuite pour le témoin d’un accident. Elle affiche le geste officiel, une étape à la fois. Elle prépare ensuite une fiche à montrer aux secours.</p>
+      <p class="boutons"><a class="btn plein" href="https://alexandremarce3-lgtm.github.io/aegis/app/">Ouvrir l’application</a> <a class="btn clair" href="#video">Voir la vidéo</a></p>
+      <p class="limite">Aegis ne remplace ni l’appel aux secours, ni une formation avec un formateur.</p>
+    </div>
+    <div class="ecran"><img class="telephone" src="presentation/raccourci.webp" width="780" height="1600" alt="Écran d’Aegis pour une personne qui ne répond pas : un raccourci vers l’alerte et le massage cardiaque, puis la première vérification à faire."></div>
+  </div>
+</section>
 
-        <!-- Section Téléchargement / QR Code -->
-        <section id="telecharger" class="mt-24 bg-gradient-to-br from-slate-800 to-slate-900 border border-slate-700 p-10 rounded-3xl shadow-2xl text-center max-w-4xl mx-auto">
-            <h2 class="text-3xl font-bold text-white mb-4">Installer Aegis sur mobile</h2>
-            <p class="text-slate-300 mb-8 max-w-lg mx-auto">Scannez ce QR code avec l'appareil photo de votre smartphone pour ouvrir directement la Web App.</p>
-            
-            <!-- QR code pointant directement vers /app/ -->
-            <div class="inline-block p-4 bg-white rounded-2xl shadow-inner mb-8 border border-slate-200">
-                <img src="qr-app.svg" width="160" height="160" alt="QR code vers la Web App Aegis" class="mx-auto rounded-lg">
-            </div>
+<section class="film" id="video">
+  <div class="cadre">
+    <div class="entete"><h2>Aegis en une minute</h2><p class="doux">Vidéo sous-titrée, voix de synthèse.</p></div>
+    <video controls playsinline preload="none" poster="presentation/aegis-video.jpg" src="presentation/aegis-video.mp4">Votre navigateur ne lit pas cette vidéo. Le texte complet est juste en dessous.</video>
+    <details><summary>Lire le texte de la vidéo</summary><p>Quelqu’un s’effondre devant vous. Vous avez appris les gestes, un jour. Mais là, c’est la panique.</p><p>Voici Aegis. Son rôle : vous redonner un cadre.</p><p>D’abord, on appelle les secours : le 15, le 18 ou le 112. Ces boutons restent toujours à l’écran.</p><p>Ensuite, vous choisissez ce que vous voyez.</p><p>L’application vous guide, une étape à la fois. Vous pouvez aussi l’écouter.</p><p>La personne ne répond pas, et ne respire pas normalement ? Un bouton vous mène à l’alerte, puis au massage cardiaque, avec le rythme.</p><p>Pendant l’attente, notez ce que vous avez vu, et ce que vous avez fait.</p><p>Quand les secours arrivent, montrez-leur la fiche.</p><p>Les fiches reprennent, mot pour mot, les références nationales de premiers secours.</p><p>C’est gratuit, sans compte. Et après une première ouverture, ça marche même sans réseau.</p><p>Aegis ne remplace pas une formation. Elle aide à ne pas perdre le fil.</p></details>
+  </div>
+</section>
 
-            <div class="flex flex-wrap justify-center gap-4 mb-12">
-                <a href="https://alexandremarce3-lgtm.github.io/aegis/app/" class="inline-flex items-center gap-2 bg-red-600 hover:bg-red-500 text-white font-bold px-6 py-3 rounded-xl shadow-lg shadow-red-600/30 transition-all duration-200">
-                    <span>📱 Ouvrir la Web App</span>
-                </a>
-            </div>
+<section class="deroule" id="deroule">
+  <div class="cadre">
+    <h2>Un exemple, heure par heure</h2>
+    <p class="chapo">Un homme s’effondre dans un gymnase. L’accident est inventé, les écrans sont ceux de l’application.</p>
+    <ol class="fil">
+      <li>
+        <time datetime="14:02">14:02</time>
+        <div class="texte"><h3>Le témoin choisit ce qu’il voit</h3>
+          <p>Pas de menu, pas de compte, pas de question avant. Les situations s’affichent dès l’ouverture, avec les mots de tous les jours : « Ne répond pas, ne respire pas ».</p>
+          <p>Il peut aussi décrire la situation à voix haute.</p></div>
+        <div class="vue"><img class="telephone" src="presentation/accueil.webp" width="780" height="1600" alt="Accueil d’Aegis : les situations sous forme de tuiles et les numéros d’urgence en bas de l’écran." loading="lazy"></div>
+      </li>
+      <li>
+        <time datetime="14:02">14:02</time>
+        <div class="texte"><h3>Il appelle le 15</h3>
+          <p>Les boutons d’appel restent en bas de chaque écran. L’heure et le numéro s’inscrivent seuls dans la fiche.</p>
+          <p>L’étape suivante est l’alerte, puis le massage cardiaque. Un signal donne le rythme, à 110 compressions par minute.</p></div>
+        <div class="vue bas"><img class="telephone" src="presentation/rythme.webp" width="780" height="1600" alt="Étape du massage cardiaque avec le rythme des compressions en marche." loading="lazy"></div>
+      </li>
+      <li>
+        <time datetime="14:06">14:06</time>
+        <div class="texte"><h3>Quelqu’un apporte un défibrillateur</h3>
+          <p>L’application affiche quoi faire avec l’appareil, pour un adulte ou pour un enfant. Si personne n’en a trouvé, une carte montre les plus proches.</p></div>
+        <div class="vue"><img class="telephone" src="presentation/defibrillateur.webp" width="780" height="1600" alt="Étape du défibrillateur, avec le choix entre adulte et enfant." loading="lazy"></div>
+      </li>
+      <li>
+        <time datetime="14:07">14:07</time>
+        <div class="texte"><h3>Un autre témoin masse, il complète la fiche</h3>
+          <p>Ce qu’il a vu, les zones blessées, les gestes faits et leur heure. Une fiche à moitié remplie sert déjà.</p>
+          <p>Elle reste sur son téléphone et s’efface après 24 heures.</p></div>
+        <div class="vue"><img class="telephone" src="presentation/fiche-relais.webp" width="780" height="1600" alt="Fiche relais : heure de l’appel et numéro déjà remplis." loading="lazy"></div>
+      </li>
+      <li>
+        <span class="fin">Ensuite</span>
+        <div class="texte"><h3>Les secours arrivent, il montre l’écran</h3>
+          <p>Ils lisent la fiche sur son téléphone, ou scannent un QR code pour l’avoir sur le leur. Elle rappelle qu’un témoin l’a remplie et que rien n’a été vérifié.</p></div>
+        <div class="vue entier"><img class="telephone" src="presentation/cote-secours.webp" width="780" height="1600" alt="La fiche telle que les secours la voient sur leur propre téléphone." loading="lazy"></div>
+      </li>
+    </ol>
+  </div>
+</section>
 
-            <!-- Guide d'installation rapide -->
-            <div class="border-t border-slate-700/80 pt-8 text-left grid md:grid-cols-2 gap-6">
-                <!-- Android -->
-                <div class="bg-slate-900/60 p-5 rounded-2xl border border-slate-700/50">
-                    <div class="flex items-center gap-3 mb-3">
-                        <span class="text-2xl">🤖</span>
-                        <h3 class="font-bold text-white text-base">Sur Android (Chrome)</h3>
-                    </div>
-                    <ol class="text-slate-400 text-sm space-y-2 list-decimal list-inside">
-                        <li>Ouvrez le lien de la Web App.</li>
-                        <li>Appuyez sur les <strong class="text-slate-200">trois petits points</strong> en haut à droite du navigateur.</li>
-                        <li>Sélectionnez <strong class="text-slate-200">"Ajouter à l'écran d'accueil"</strong> ou <strong class="text-slate-200">"Installer l'application"</strong>.</li>
-                    </ol>
-                </div>
+<section class="sources" id="sources">
+  <div class="cadre">
+    <h2>Ce qui est officiel, et ce qui ne l’est pas</h2>
+    <dl class="registre">
+      <div><dt>Texte officiel, mot pour mot</dt><dd><p>Les 25 fiches et chaque étape du pas à pas reprennent les <a href="https://www.securite-civile.interieur.gouv.fr/documentation/secourisme-et-associations/secourisme-references-techniques-nationales.html">références techniques nationales « Premiers Secours Citoyen »</a> de la DGSCGC, édition de juillet 2026. Le mode enfant reprend un guide de l’Éducation nationale.</p></dd></div>
+      <div><dt>Ajouté par Aegis</dt><dd><p>Le nom des situations, le raccourci vers le massage cardiaque, les dessins, les mauvaises réponses du quiz et les champs de la fiche pour les secours.</p></dd></div>
+      <div><dt>Pas encore validé</dt><dd><p>L’application n’a reçu aucune validation officielle. Une relecture complète par un second formateur reste à faire. L’application le signale sous les fiches et les dessins.</p></dd></div>
+      <div><dt>Vérifiable par tous</dt><dd><p>Le <a href="https://github.com/alexandremarce3-lgtm/aegis">code est public</a>. Des tests automatiques contrôlent que chaque étape et chaque bonne réponse du quiz viennent bien d’une fiche. Le code a été écrit avec l’aide d’une intelligence artificielle.</p></dd></div>
+    </dl>
+  </div>
+</section>
 
-                <!-- iOS -->
-                <div class="bg-slate-900/60 p-5 rounded-2xl border border-slate-700/50">
-                    <div class="flex items-center gap-3 mb-3">
-                        <span class="text-2xl">🍏</span>
-                        <h3 class="font-bold text-white text-base">Sur iPhone / iPad (Safari)</h3>
-                    </div>
-                    <ol class="text-slate-400 text-sm space-y-2 list-decimal list-inside">
-                        <li>Ouvrez le lien de la Web App dans Safari.</li>
-                        <li>Appuyez sur le bouton <strong class="text-slate-200">Partager</strong> (le carré avec une flèche vers le haut).</li>
-                        <li>Faites défiler et choisissez <strong class="text-slate-200">"Sur l'écran d'accueil"</strong>.</li>
-                    </ol>
-                </div>
-            </div>
-        </section>
+<section class="enfants">
+  <div class="cadre">
+    <div><h2>Les moins de 10 ans ont leur version</h2>
+      <p class="chapo">Une phrase courte, un dessin, un gros bouton pour écouter.</p>
+      <p>Le mode enfant s’active en bas de l’accueil. Les dessins montrent la situation sans rien de choquant.</p></div>
+    <img class="telephone" src="presentation/enfants.webp" width="780" height="1600" alt="Accueil du mode enfant, avec un dessin par situation." loading="lazy">
+    <img class="telephone" src="presentation/enfants-geste.webp" width="780" height="1600" alt="Mode enfant : appuyer en se protégeant sur la plaie qui saigne." loading="lazy">
+  </div>
+</section>
 
-        <!-- Section Retours & Améliorations -->
-        <section id="feedback" class="mt-16 bg-slate-800/40 border border-slate-700/60 p-8 rounded-3xl text-center max-w-4xl mx-auto">
-            <h2 class="text-2xl font-bold text-white mb-3">Un avis, une suggestion ?</h2>
-            <p class="text-slate-300 text-sm md:text-base max-w-xl mx-auto mb-6 leading-relaxed">
-                Aegis est un projet évolutif. Si vous repérez une erreur, un bug d'affichage ou si vous avez une idée d'amélioration pédagogique ou graphique, vos retours sont les bienvenus.
-            </p>
-            <div class="flex flex-wrap justify-center gap-4">
-                <a href="mailto:contact@lenspicture.com?subject=Retour%20sur%20l'application%20Aegis&body=Bonjour%2C%0A%0AVoici%20mon%20retour%20concernant%20Aegis%20%3A%0A-%20Point%20positif%20%3A%20%0A-%20Point%20%C3%A0%20am%C3%A9liorer%20%3A%20%0A" class="inline-flex items-center gap-2 bg-slate-800 hover:bg-slate-700 text-white border border-slate-600 font-semibold px-6 py-3 rounded-xl transition-all duration-200">
-                    <span>✉️ Envoyer un retour par e-mail</span>
-                </a>
-                <a href="https://github.com/alexandremarce3-lgtm/aegis/issues" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 bg-slate-900/80 hover:bg-slate-800 text-slate-300 border border-slate-700 font-semibold px-6 py-3 rounded-xl transition-all duration-200">
-                    <span>🛠️ Signaler un bug sur GitHub</span>
-                </a>
-            </div>
-        </section>
-    </main>
+<section class="aussi">
+  <div class="cadre">
+    <h2>À ouvrir aussi quand tout va bien</h2>
+    <div class="grille">
+      <div><h3>Réviser</h3><p>63 questions, classées par thème. Chaque bonne réponse est un extrait exact d’une fiche.</p></div>
+      <div><h3>Voir ce qui a changé</h3><p>Les passages modifiés en 2026 sont surlignés, pour ceux qui ont appris avant.</p></div>
+      <div><h3>Repérer les défibrillateurs</h3><p>La carte utilise la base nationale publique. Elle a besoin du réseau et de votre position.</p></div>
+      <div><h3>S’entraîner à la fiche</h3><p>Une fiche d’exercice, marquée comme telle, pour apprendre à la remplir sans pression.</p></div>
+    </div>
+  </div>
+</section>
 
-    <!-- Pied de page -->
-    <footer class="text-center py-12 text-slate-500 text-sm border-t border-slate-800 mt-20 px-4">
-        <div class="max-w-4xl mx-auto space-y-4">
-            <p>© 2026 Aegis. Code source sous licence MIT.</p>
-            
-            <!-- Liens Légaux, RGPD & Contact -->
-            <div class="flex flex-wrap justify-center gap-6 text-xs text-slate-400 font-medium">
-                <button onclick="openModal('mentions')" class="hover:text-red-400 transition-colors">Mentions légales</button>
-                <span>•</span>
-                <button onclick="openModal('rgpd')" class="hover:text-red-400 transition-colors">Confidentialité & RGPD</button>
-                <span>•</span>
-                <a href="mailto:contact@lenspicture.com?subject=Contact%20Projet%20Aegis" class="hover:text-red-400 transition-colors">Contact</a>
-            </div>
-        </div>
-    </footer>
+<section class="nefaitpas">
+  <div class="cadre">
+    <h2>Ce qu’Aegis ne fait pas</h2>
+    <ul>
+      <li>Elle n’appelle pas à votre place. C’est vous qui touchez le bouton et qui parlez aux secours.</li>
+      <li>Elle ne pose pas de diagnostic. Elle affiche une conduite à tenir selon ce que vous voyez.</li>
+      <li>Elle ne crée pas de compte, n’affiche pas de publicité et ne mesure pas votre visite.</li>
+      <li>Elle ne promet pas de résultat. Un vrai accident ne ressemble jamais tout à fait à un entraînement.</li>
+    </ul>
+  </div>
+</section>
 
-    <!-- Fenêtre modale (Popup) pour les informations légales et RGPD -->
-    <div id="legalModal" class="fixed inset-0 bg-black/70 backdrop-blur-sm z-50 hidden flex items-center justify-center p-4">
-        <div class="bg-slate-900 border border-slate-700 max-w-lg w-full p-6 rounded-3xl shadow-2xl relative text-left">
-            <button onclick="closeModal()" class="absolute top-4 right-4 text-slate-400 hover:text-white text-xl font-bold">×</button>
-            
-            <!-- Contenu Mentions Légales -->
-            <div id="content-mentions" class="modal-content hidden space-y-4">
-                <h3 class="text-xl font-bold text-white mb-2">Mentions Légales</h3>
-                <p class="text-sm text-slate-300 leading-relaxed">
-                    Le site et l'application <strong>Aegis</strong> sont un projet open-source à but non lucratif destiné à l'apprentissage et à l'assistance aux premiers secours.
-                </p>
-                <p class="text-sm text-slate-300 leading-relaxed">
-                    <strong>Éditeur et directeur de la publication :</strong> Alexandre Marcé, formateur en premiers secours, à titre bénévole et non professionnel. Contact : <a class="underline" href="mailto:contact@lenspicture.com">contact@lenspicture.com</a>.
-                </p>
-                <p class="text-sm text-slate-300 leading-relaxed">
-                    <strong>Hébergement :</strong> Ce site est hébergé par GitHub Pages (GitHub, Inc., 88 Colin P Kelly Jr St, San Francisco, CA 94107, États-Unis).
-                </p>
-                <p class="text-sm text-slate-300 leading-relaxed">
-                    <strong>Propriété intellectuelle :</strong> Le code source et les dessins du projet sont sous licence libre (MIT). Les textes de secourisme reproduisent les documents officiels de la DGSCGC (ministère de l'Intérieur) et de l'Éducation nationale, qui en restent les auteurs. La voix de lecture vient du modèle libre Piper fr_FR-siwis-medium (licence CC BY 4.0).
-                </p>
-                <p class="text-sm text-slate-300 leading-relaxed">
-                    Textes complets : <a class="underline" href="https://alexandremarce3-lgtm.github.io/aegis/app/#/legal/mentions">mentions légales</a>, <a class="underline" href="https://alexandremarce3-lgtm.github.io/aegis/app/#/legal/cgu">conditions d'utilisation</a>, <a class="underline" href="https://alexandremarce3-lgtm.github.io/aegis/app/#/legal/licences">licences et sources</a>.
-                </p>
-            </div>
-            <!-- Contenu RGPD -->
-            <div id="content-rgpd" class="modal-content hidden space-y-4">
-                <h3 class="text-xl font-bold text-white mb-2">Politique de Confidentialité & RGPD</h3>
-                <p class="text-sm text-slate-300 leading-relaxed">
-                    Chez <strong>Aegis</strong>, la protection de votre vie privée est une priorité absolue face aux situations d'urgence.
-                </p>
-                <p class="text-sm text-slate-300 leading-relaxed">
-                    🛡️ <strong class="text-white">Aucune donnée collectée :</strong> Aegis ne demande aucun compte et n'enregistre aucune donnée personnelle sur un serveur. Les préférences (profil, progression du quiz) restent dans votre téléphone.
-                </p>
-                <p class="text-sm text-slate-300 leading-relaxed">
-                    📍 <strong class="text-white">Carte des défibrillateurs :</strong> pour trouver les appareils proches, l'application envoie la zone où vous vous trouvez (un carré de quelques centaines de mètres) à data.gouv.fr, et charge le fond de carte depuis OpenStreetMap. Votre position n'est ni conservée ni partagée par Aegis.
-                </p>
-                <p class="text-sm text-slate-300 leading-relaxed">
-                    🎤 <strong class="text-white">Micro :</strong> la recherche vocale utilise la reconnaissance vocale de votre navigateur, qui peut transmettre votre voix à son éditeur (Google ou Apple) pour la transcrire. Sans la carte ni le micro, rien ne sort de votre téléphone.
-                </p>
-                <p class="text-sm text-slate-300 leading-relaxed">
-                    🍪 <strong class="text-white">Cookies :</strong> Ce site n'utilise aucun cookie de traçage ou de publicité. Aucun service extérieur n'est appelé par cette page.
-                </p>
-                <p class="text-sm text-slate-300 leading-relaxed">
-                    📝 <strong class="text-white">Fiche relais :</strong> l'identité et l'état de la victime que vous notez restent sur votre téléphone, ne sont envoyés nulle part et s'effacent automatiquement après 24 heures.
-                </p>
-                <p class="text-sm text-slate-300 leading-relaxed">
-                    Politique complète : <a class="underline" href="https://alexandremarce3-lgtm.github.io/aegis/app/#/legal/confidentialite">confidentialité</a>.
-                </p>
-            </div>
+<section class="installer" id="installer">
+  <div class="cadre">
+    <h2>L’avoir sur soi avant d’en avoir besoin</h2>
+    <div class="qr"><img src="qr-app.svg" width="160" height="160" alt="QR code qui ouvre l’application Aegis"><p>Scannez avec l’appareil photo du téléphone.</p></div>
+    <div><h3>Sur Android, avec Chrome</h3>
+      <ol><li>Ouvrez <a href="https://alexandremarce3-lgtm.github.io/aegis/app/">l’application</a>.</li><li>Touchez les trois points en haut à droite.</li><li>Choisissez « Ajouter à l’écran d’accueil » ou « Installer l’application ».</li></ol></div>
+    <div><h3>Sur iPhone, avec Safari</h3>
+      <ol><li>Ouvrez <a href="https://alexandremarce3-lgtm.github.io/aegis/app/">l’application</a>.</li><li>Touchez le bouton Partager, le carré avec une flèche vers le haut.</li><li>Choisissez « Sur l’écran d’accueil ».</li></ol>
+      <p style="margin-top:14px">Une fois ouverte avec du réseau, l’application garde les fiches et fonctionne sans connexion.</p></div>
+  </div>
+</section>
 
-            <div class="mt-6 text-right">
-                <button onclick="close
+<section class="avis">
+  <div class="cadre">
+    <h2>Formateur, secouriste, soignant : dites ce qui ne va pas</h2>
+    <p>Une étape mal découpée, une fiche peu utile sur le terrain, une idée dangereuse : c’est ce retour qui compte le plus.</p>
+    <p class="boutons"><a class="btn" href="mailto:contact@lenspicture.com?subject=Retour%20sur%20Aegis">Écrire un mail</a> <a class="btn clair" href="https://github.com/alexandremarce3-lgtm/aegis/issues">Signaler sur GitHub</a></p>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="cadre">
+    <details><summary>Mentions légales</summary>
+      <p>Le site et l’application Aegis sont un projet open source à but non lucratif, destiné à l’apprentissage et à l’assistance aux premiers secours.</p>
+      <p>Éditeur et directeur de la publication : Alexandre Marcé, formateur en premiers secours, à titre bénévole et non professionnel. Contact : <a href="mailto:contact@lenspicture.com">contact@lenspicture.com</a>.</p>
+      <p>Hébergement : GitHub Pages (GitHub, Inc., 88 Colin P Kelly Jr St, San Francisco, CA 94107, États-Unis).</p>
+      <p>Propriété intellectuelle : le code source et les dessins du projet sont sous licence libre (MIT). Les textes de secourisme reproduisent les documents officiels de la DGSCGC (ministère de l’Intérieur) et de l’Éducation nationale, qui en restent les auteurs. La voix de lecture de l’application vient du modèle libre Piper fr_FR-siwis-medium (licence CC BY 4.0).</p>
+      <p>Textes complets : <a href="https://alexandremarce3-lgtm.github.io/aegis/app/#/legal/mentions">mentions légales</a>, <a href="https://alexandremarce3-lgtm.github.io/aegis/app/#/legal/cgu">conditions d’utilisation</a>, <a href="https://alexandremarce3-lgtm.github.io/aegis/app/#/legal/licences">licences et sources</a>, <a href="https://alexandremarce3-lgtm.github.io/aegis/app/#/legal/accessibilite">accessibilité</a>.</p>
+    </details>
+    <details><summary>Confidentialité</summary>
+      <p>Aucune donnée collectée : Aegis ne demande aucun compte et n’enregistre aucune donnée personnelle sur un serveur. Les préférences et la progression du quiz restent dans votre téléphone.</p>
+      <p>Carte des défibrillateurs : pour trouver les appareils proches, l’application envoie la zone où vous vous trouvez (un carré de quelques centaines de mètres) à data.gouv.fr, et charge le fond de carte depuis OpenStreetMap. Votre position n’est ni conservée ni partagée par Aegis.</p>
+      <p>Micro : la recherche vocale utilise la reconnaissance vocale de votre navigateur, qui peut transmettre votre voix à son éditeur (Google ou Apple) pour la transcrire. Sans la carte ni le micro, rien ne sort de votre téléphone.</p>
+      <p>Fiche relais : l’identité et l’état de la victime que vous notez restent sur votre téléphone, ne sont envoyés nulle part et s’effacent automatiquement après 24 heures.</p>
+      <p>Cookies : ce site n’utilise aucun cookie de traçage ou de publicité. Cette page n’appelle aucun service extérieur. Comme tout hébergeur, GitHub reçoit l’adresse IP des visiteurs.</p>
+      <p>Politique complète : <a href="https://alexandremarce3-lgtm.github.io/aegis/app/#/legal/confidentialite">confidentialité</a>.</p>
+    </details>
+    <p class="bas">© 2026 Aegis. Code source sous licence MIT.</p>
+  </div>
+</footer>
+</body>
+</html>

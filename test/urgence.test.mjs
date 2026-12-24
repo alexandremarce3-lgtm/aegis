@@ -29,3 +29,9 @@ test('le raccourci mène aux étapes officielles : alerte, puis RCP avec le ryth
 test('aucun dossier de présentation n’est proposé au téléchargement', () => {
   assert.ok(!/\.pdf/.test(lire('index.html')));
 });
+
+test('la page de présentation garde les numéros d’urgence et ses propres fichiers', () => {
+  const html = lire('index.html');
+  for (const n of ['tel:15', 'tel:18', 'tel:112', 'sms:114']) assert.ok(html.includes(n), n);
+  for (const m of html.matchAll(/(?:src|poster)="(presentation\/[^"]+)"/g)) readFileSync(new URL('../' + m[1], import.meta.url));
+});

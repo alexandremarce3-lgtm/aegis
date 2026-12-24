@@ -66,7 +66,7 @@ Le détail est dans `docs/analyse-ecarts.md`.
 
 - HTML, CSS et JavaScript sans framework ni étape de compilation (`app/`).
 - Service worker pour le hors ligne (`app/sw.js`), manifeste PWA.
-- Leaflet (BSD-2, fourni dans `app/lib/leaflet/`) pour la carte ; QR code généré dans l'appli par qrcode-generator (MIT, `app/lib/`) ; page de présentation `index.html` avec Tailwind CSS compilé dans `presentation.css` (à régénérer si les classes de la page changent : `npx tailwindcss@3 --content index.html -o presentation.css --minify`).
+- Leaflet (BSD-2, fourni dans `app/lib/leaflet/`) pour la carte ; QR code généré dans l'appli par qrcode-generator (MIT, `app/lib/`) ; page de présentation `index.html` et `presentation.css`, écrits à la main avec la charte de l'appli ; images et vidéo dans `presentation/`.
 - Affichage immédiat depuis le téléphone, même si le réseau est faible ; une nouvelle version est proposée par un bandeau, jamais imposée pendant un pas à pas.
 - Écran gardé allumé pendant le pas à pas (Wake Lock), quand le téléphone le permet.
 - Outils : `outils/construire-donnees.mjs` (base `data/`), `outils/extraire-nouveautes.py` (passages surlignés des RTN, nécessite le PDF officiel et pdfplumber).

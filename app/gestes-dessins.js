@@ -1,7 +1,8 @@
 /* Dessins des gestes pour les 10 ans et plus : compressions thoraciques, position latérale de sécurité, garrot.
    Chaque dessin illustre UNE phrase de la fiche officielle, désignée par ses premiers mots (champ « p »).
    Le test test/gestes-dessins.test.mjs vérifie que cette phrase existe bien dans la fiche.
-   Un dessin n'est PAS un contenu officiel : tant que « valide » vaut false, il porte la mention « à valider ». */
+   Un dessin n'est PAS un contenu officiel : tant que « valide » vaut false, il porte la mention « à valider ».
+   Les 9 dessins ont été validés le 25/12/2026 par Alexandre Marcé, formateur PSC (docs/revue-dessins.md). */
 (() => {
   const T = '#26262e', PEAU = '#f2c9a6', V = '#8db4dc', VP = '#4c6a92', S = '#2f8f83', SP = '#39424e', R = '#c8102e', CHEV = '#5b4030';
   const ligne = (pts, l, c) => { const d = 'M' + pts.map((p) => p.join(' ')).join('L'); return `<path d="${d}" fill="none" stroke="${T}" stroke-width="${l + 5}" stroke-linecap="round" stroke-linejoin="round"/><path d="${d}" fill="none" stroke="${c}" stroke-width="${l}" stroke-linecap="round" stroke-linejoin="round"/>`; };
@@ -77,7 +78,7 @@
   const cuisse = `<path d="M-6 56q90 2 176 14q40 -10 78 2q42 8 78 10v36q-40 2 -78 4q-40 14 -78 2q-86 12 -176 14z" fill="${PEAU}" stroke="${T}" stroke-width="3"/><path d="M232 84q16 -8 32 0M234 112q14 8 28 0" fill="none" stroke="${T}" stroke-width="2.2" opacity=".5"/>`;
   const plaie = `<path d="M176 92q14 -8 28 2q-14 10 -28 -2z" fill="${R}" stroke="${T}" stroke-width="2"/>`;
   const gouttes = `<path d="M186 104q8 12 0 16q-8 -4 0 -16zM200 106q7 11 0 15q-7 -4 0 -15z" fill="${R}"/>`;
-  for (const l of Object.values(G)) for (const d of l) { d.valide = false; d.svg = cadre(d.alt, d.svg.replace('CUISSE', cuisse).replace('PLAIE_SECHE', plaie).replace('PLAIE', plaie + gouttes)); }
+  for (const l of Object.values(G)) for (const d of l) { d.valide = true; d.svg = cadre(d.alt, d.svg.replace('CUISSE', cuisse).replace('PLAIE_SECHE', plaie).replace('PLAIE', plaie + gouttes)); }
 
   window.GESTES_DESSINS = G;
   // Planche à insérer dans une fiche ou un geste du pas à pas.
